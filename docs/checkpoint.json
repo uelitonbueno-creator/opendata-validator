@@ -1,0 +1,15 @@
+{
+  "project": "OpenData Validator",
+  "version": "0.1.0-dev",
+  "execution": "ODV-002",
+  "protocol_version": "1.0.0",
+  "profile": "open-source software",
+  "owner": "Ueliton Bueno",
+  "state": "PRODUZIDO",
+  "acceptance": [
+    "source integrity",
+    "unit tests",
+    "CI verification"
+  ],
+  "next_action": "Verify commit and CI before declaring release readiness."
+}

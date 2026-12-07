@@ -1,0 +1,2 @@
+# Engineering governance
+Owner: Ueliton Bueno. Follow the pinned protocol in the authorized private workspace. Do not expose private protocol content, links or credentials. Before each change inspect checkpoint, define acceptance and stable task key, and implement the smallest useful unit. Test and check regressions; record evidence and blockers. Limit transient retries to three. Distinguish implemented, tested, delivered and published; never claim unverified deployment or incur costs without approval.

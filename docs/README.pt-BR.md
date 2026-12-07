@@ -1,0 +1,2 @@
+# OpenData Validator
+Biblioteca gratuita de validação local de CPF, CNPJ numérico, CEP e CSV. Não consulta bases oficiais. CNPJ alfanumérico ainda não suportado. CSV verifica campos obrigatórios, duplicidade e largura de registros. A saída JSON não inclui valores das células. Instale com `python -m pip install -e .` e execute `opendata-validator examples/sample.csv --required id --unique id`. Saídas: 0 sem inconsistências; 1 inconsistências; 2 erro de entrada/uso. Use dados sintéticos para exemplos e testes.
