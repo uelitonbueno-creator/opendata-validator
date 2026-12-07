@@ -24,10 +24,22 @@ def valid_cpf(value):
 
 
 def valid_cnpj(value):
-    s = _digits(value, r'(?:[0-9]{14}|[0-9]{2}\.[0-9]{3}\.[0-9]{3}/[0-9]{4}-[0-9]{2})')
-    if not s or len(set(s)) == 1:
+    """Validate numeric or uppercase alphanumeric CNPJ check digits."""
+    if not isinstance(value, str) or not re.fullmatch(
+        r'(?:[A-Z0-9]{12}[0-9]{2}|[A-Z0-9]{2}\.[A-Z0-9]{3}\.[A-Z0-9]{3}/[A-Z0-9]{4}-[0-9]{2})', value
+    ):
         return False
-    return s[-2:] == f'{_digit(s[:12], (5,4,3,2,9,8,7,6,5,4,3,2))}{_digit(s[:13], (6,5,4,3,2,9,8,7,6,5,4,3,2))}'
+    s = re.sub(r'[./-]', '', value)
+    if len(set(s)) == 1 or s[:12] == '000000000000':
+        return False
+
+    def dv(chars, weights):
+        rest = sum((ord(c)-48)*w for c,w in zip(chars, weights)) % 11
+        return 0 if rest < 2 else 11-rest
+
+    a = dv(s[:12], (5,4,3,2,9,8,7,6,5,4,3,2))
+    b = dv(s[:12] + str(a), (6,5,4,3,2,9,8,7,6,5,4,3,2))
+    return s[-2:] == f'{a}{b}'
 
 
 def valid_cep(value):

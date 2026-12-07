@@ -1,15 +1,19 @@
 {
   "project": "OpenData Validator",
-  "version": "0.1.0-dev",
-  "execution": "ODV-002",
+  "version": "0.2.0-dev",
+  "execution": "ODV-003",
   "protocol_version": "1.0.0",
   "profile": "open-source software",
   "owner": "Ueliton Bueno",
   "state": "PRODUZIDO",
+  "idempotency_key": "ODV-003:0.2.0",
+  "baseline": "13f491655e4fd2a9ba0b61a0023f2dcf6f4f3b5f",
   "acceptance": [
-    "source integrity",
-    "unit tests",
-    "CI verification"
+    "official CNPJ example and numeric regression",
+    "JSON and XML valid/invalid inputs",
+    "DTD/entity rejection and byte/depth limits",
+    "CLI backward compatibility",
+    "CI green on Python 3.10–3.13"
   ],
-  "next_action": "Verify commit and CI before declaring release readiness."
+  "next_action": "Verify remote CI before marking validated; then ODV-004 JavaScript."
 }
